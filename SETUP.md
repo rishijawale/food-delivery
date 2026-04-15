@@ -1,162 +1,87 @@
-# 🍽️ Food Delivery System
+# Food Delivery System Setup
 
-A full-stack food delivery application with React frontend and Node.js/Express backend.
+This project contains a React + Vite frontend and an Express + MySQL backend with admin login.
 
-## 📋 Prerequisites
+## Local Setup
 
-- Node.js (v14 or higher)
-- MySQL (v5.7 or higher)
-- npm
+1. Create database and seed data:
 
-## 🚀 Setup Instructions
-
-### 1. **Database Setup**
-
-1. Open MySQL command line or MySQL Workbench
-2. Run the SQL script to create database and tables:
-   ```bash
-   mysql -u root -p < backend/database.sql
-   ```
-   Or copy-paste the contents of `backend/database.sql` into MySQL client
-
-3. Verify the database was created:
-   ```bash
-   mysql -u root -p
-   USE food_delivery;
-   SHOW TABLES;
-   ```
-
-### 2. **Backend Setup**
-
-Navigate to the backend directory:
 ```bash
+mysql -u root -p < backend/database.sql
+```
+
+2. Install dependencies:
+
+```bash
+# root app (frontend + Vercel serverless runtime deps)
+npm install
+
+# local backend runtime
 cd backend
 npm install
+cd ..
 ```
 
-Configure environment variables:
-- The `.env` file is already created with default settings
-- Update credentials if your MySQL is configured differently:
-  ```
-  PORT=5000
-  DB_HOST=localhost
-  DB_USER=root
-  DB_PASSWORD=password
-  DB_NAME=food_delivery
-  ```
+3. Configure environment file:
 
-Start the backend server:
+```bash
+copy backend/.env.example backend/.env
+```
+
+Update `backend/.env` values for your machine and set secure admin credentials.
+
+4. Run backend:
+
+```bash
+cd backend
+npm start
+```
+
+5. Run frontend in a separate terminal:
+
 ```bash
 npm run dev
 ```
 
-You should see:
+Frontend: `http://localhost:5173`
+Backend: `http://localhost:5000`
+
+## Admin Auth Defaults
+
+- `ADMIN_USERNAME` defaults to `admin`
+- `ADMIN_PASSWORD` defaults to `change-me`
+
+Set both in `backend/.env` before production.
+
+## Vercel Deployment (Full Stack via GitHub)
+
+This repository is configured so Vercel can serve:
+
+- static frontend from Vite build output
+- backend API via serverless function at `api/[...all].cjs`
+
+### Steps
+
+1. Push this repository to GitHub.
+2. Import the repository in Vercel.
+3. Keep root as project directory.
+4. Add environment variables in Vercel Project Settings:
+
+```text
+DB_HOST=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
+ADMIN_USERNAME=
+ADMIN_PASSWORD=
+ADMIN_AUTH_SECRET=
+FRONTEND_URL=https://<your-vercel-domain>
 ```
-✓ Server running on http://localhost:5000
-✓ MySQL Connected successfully
-```
 
-### 3. **Frontend Setup**
+5. Deploy.
 
-In a new terminal, navigate to the root directory:
-```bash
-npm install
-npm run dev
-```
+## Security Notes
 
-The application will start at `http://localhost:5173`
-
-## 📁 Project Structure
-
-```
-food-delivery/
-├── backend/
-│   ├── routes/          # API endpoints
-│   ├── db.js            # Database connection
-│   ├── server.js        # Express server
-│   ├── database.sql     # Database schema & seed data
-│   ├── .env             # Environment variables
-│   └── package.json
-│
-├── src/
-│   ├── App.jsx          # Main React component
-│   ├── main.jsx         # Entry point
-│   └── index.css
-│
-└── package.json
-```
-
-## 🔗 API Endpoints
-
-### Restaurants
-- `GET /api/restaurants` - Get all restaurants
-- `GET /api/restaurants/:id/menu` - Get restaurant menu
-
-### Orders
-- `GET /api/orders` - Get all orders
-- `POST /api/orders` - Create new order
-- `PUT /api/orders/:id` - Update order status
-
-### Customers
-- `GET /api/customers` - Get all customers
-- `POST /api/customers` - Add new customer
-
-### Delivery
-- `GET /api/delivery` - Get all delivery personnel
-- `PUT /api/delivery/:id` - Update delivery status
-
-## 🛠️ Error Handling
-
-The application now includes:
-- ✅ Proper try-catch error handling
-- ✅ User-friendly error notifications
-- ✅ CORS configuration for frontend-backend communication
-- ✅ Input validation on all API endpoints
-- ✅ Detailed error messages in console logs
-
-## 🐛 Troubleshooting
-
-### "Failed to load restaurants. Backend may not be running"
-- Check if backend server is running on port 5000
-- Verify MySQL is running
-- Check `.env` file in backend directory
-
-### "MySQL Connection Error"
-- Ensure MySQL is running
-- Verify credentials in `.env` match your MySQL setup
-- Run the database.sql script to create tables
-
-### Port already in use
-- Backend: `kill $(lsof -t -i:5000)` or change PORT in .env
-- Frontend: `kill $(lsof -t -i:5173)` or Vite will use next available port
-
-## 📝 Features
-
-- 🏪 Browse restaurants with menus
-- 🛒 Add items to cart and place orders
-- 📦 Track order status in real-time
-- 👥 Customer management
-- 🚴 Delivery personnel tracking
-- 📊 Analytics dashboard
-
-## 🎨 Tech Stack
-
-**Frontend:**
-- React 19
-- Vite (bundler)
-- Inline Tailwind-like styling
-
-**Backend:**
-- Node.js
-- Express.js
-- MySQL2
-
-## 📝 Notes
-
-- Default customer ID is hardcoded to 1 (proper authentication recommended for production)
-- All API responses now include proper error messages
-- Frontend gracefully handles backend failures with user notifications
-
-## 🤝 Support
-
-Check console logs for detailed error messages if something isn't working.
+- Do not commit `.env` files.
+- Only commit `.env.example` placeholders.
+- Use strong values for `ADMIN_PASSWORD` and `ADMIN_AUTH_SECRET`.

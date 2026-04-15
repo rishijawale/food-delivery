@@ -29,7 +29,7 @@ router.get("/", (req, res) => {
 
         const restaurants = result.map(r => ({
             ...r,
-            image: "🍽️",
+            image: null,
             cover: "#1f2937",
             menu: []
         }))

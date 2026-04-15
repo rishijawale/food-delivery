@@ -1,16 +1,64 @@
-# React + Vite
+# Food Delivery System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Full-stack food delivery dashboard with:
 
-Currently, two official plugins are available:
+- React + Vite frontend
+- Express + MySQL backend
+- Admin login for protected routes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local Development
 
-## React Compiler
+1. Install root dependencies:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+```
 
-## Expanding the ESLint configuration
+2. Install backend dependencies:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+cd backend
+npm install
+cd ..
+```
+
+3. Create local environment file:
+
+```bash
+copy backend/.env.example backend/.env
+```
+
+4. Run backend:
+
+```bash
+cd backend
+npm start
+```
+
+5. Run frontend in another terminal:
+
+```bash
+npm run dev
+```
+
+## Deployment on Vercel via GitHub
+
+This repo is configured for full deployment on Vercel:
+
+- frontend is built from Vite
+- backend runs as serverless function through `api/[...all].cjs`
+
+### Required Vercel Environment Variables
+
+```text
+DB_HOST=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
+ADMIN_USERNAME=
+ADMIN_PASSWORD=
+ADMIN_AUTH_SECRET=
+FRONTEND_URL=https://<your-vercel-domain>
+```
+
+Do not commit `.env` files. Use only `.env.example` in Git.
