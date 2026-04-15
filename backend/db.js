@@ -1,11 +1,36 @@
 const mysql = require("mysql2")
 require("dotenv").config()
 
+function parseBoolean(value) {
+    return String(value).toLowerCase() === "true"
+}
+
+function getSslConfig() {
+    if (!parseBoolean(process.env.DB_SSL)) {
+        return undefined
+    }
+
+    const ca = process.env.DB_SSL_CA
+
+    if (ca && ca.trim()) {
+        return {
+            ca: ca.replace(/\\n/g, "\n"),
+            rejectUnauthorized: true
+        }
+    }
+
+    return {
+        rejectUnauthorized: false
+    }
+}
+
 const db = mysql.createPool({
     host: process.env.DB_HOST || "localhost",
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "password",
     database: process.env.DB_NAME || "food_delivery",
+    port: Number(process.env.DB_PORT || 3306),
+    ssl: getSslConfig(),
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0

@@ -69,14 +69,25 @@ This repository is configured so Vercel can serve:
 
 ```text
 DB_HOST=
+DB_PORT=3306
 DB_USER=
 DB_PASSWORD=
 DB_NAME=
+DB_SSL=true
+DB_SSL_CA=
 ADMIN_USERNAME=
 ADMIN_PASSWORD=
 ADMIN_AUTH_SECRET=
 FRONTEND_URL=https://<your-vercel-domain>
 ```
+
+For Google Cloud SQL MySQL:
+
+1. Create a public IP on the Cloud SQL instance, or use a connector-based backend outside Vercel.
+2. Add your instance IP or hostname to `DB_HOST`.
+3. Set `DB_SSL=true`.
+4. Paste the Cloud SQL server CA certificate into `DB_SSL_CA` if you want strict verification.
+5. Keep `DB_PORT=3306` unless your provider uses a different port.
 
 5. Deploy.
 
