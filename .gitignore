@@ -30,4 +30,3 @@ backend/.env
 frontend/.env
 !.env.example
 
-.vercel

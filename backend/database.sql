@@ -74,6 +74,18 @@ CREATE TABLE IF NOT EXISTS delivery (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Create reviews table
+CREATE TABLE IF NOT EXISTS reviews (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  restaurant_id INT NOT NULL,
+  customer_name VARCHAR(100) NOT NULL,
+  rating INT NOT NULL,
+  title VARCHAR(100) NOT NULL,
+  comment TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (restaurant_id) REFERENCES restaurants(id) ON DELETE CASCADE
+);
+
 -- ==================== SEED DATA ====================
 
 -- Insert restaurants
@@ -120,3 +132,35 @@ INSERT IGNORE INTO delivery (id, name, phone, vehicle, rating, deliveries, statu
 (1, 'Ali Khan', '555-2001', 'Bike', 4.9, 127, 'available'),
 (2, 'Sofia Martinez', '555-2002', 'Scooter', 4.8, 95, 'available'),
 (3, 'Chen Wei', '555-2003', 'Car', 4.7, 64, 'delivering');
+
+-- Insert reviews
+INSERT IGNORE INTO reviews (id, restaurant_id, customer_name, rating, title, comment) VALUES
+-- La Bella Italia reviews
+(1, 1, 'Priya Sharma', 5, 'Authentic and Delicious', 'The spaghetti carbonara was absolutely perfect! Authentic Italian taste with a homemade touch. Will definitely order again.'),
+(2, 1, 'Rajesh Kumar', 4, 'Good Pizza but slightly pricey', 'The margherita pizza was fresh and delicious. Quality is good but the delivery was a bit delayed.'),
+(3, 1, 'Meera Patel', 5, 'Best Italian in the area', 'Fantastic food and excellent service. The tiramisu is divine! Highly recommended.'),
+(4, 1, 'Arjun Singh', 4, 'Worth a try', 'Good authentic flavors. Would appreciate faster delivery next time.'),
+
+-- Sakura Sushi reviews
+(5, 2, 'Ananya Desai', 5, 'Fresh and Amazing', 'The salmon nigiri was incredibly fresh. Every bite was pure joy. Great quality ingredients!'),
+(6, 2, 'Vikram Nair', 4, 'Tasty but small portions', 'The sushi rolls are delicious but portions could be bigger for the price.'),
+(7, 2, 'Deepika Roy', 5, 'Best Sushi Experience', 'This is the best sushi place I have found. Authentic taste and perfect presentation.'),
+(8, 2, 'Rohan Menon', 4, 'Good quality, good taste', 'Fresh ingredients and good preparation. The miso soup was warm and comforting.'),
+
+-- Delhi Express reviews
+(9, 3, 'Sanjana Gupta', 5, 'Authentic Desi Food', 'The butter chicken was exactly like my grandmother used to make it. Perfect spice level and tender chicken!'),
+(10, 3, 'Aman Verma', 5, 'Amazing Tandoori', 'The tandoori naan was perfectly baked from the clay oven. It is still warm when delivered.'),
+(11, 3, 'Priya Kapoor', 4, 'Great food, reasonable price', 'Authentic Indian cuisine at reasonable prices. The samosas are crispy and tasty.'),
+(12, 3, 'Nikhil Joshi', 5, 'Best Indian restaurant', 'Food quality is excellent and the portions are generous. Delivery was quick too!'),
+
+-- Le Petit Bistro reviews
+(13, 4, 'Isabelle Martin', 5, 'Magnifique', 'The coq au vin was cooked to perfection. It tastes like I am dining in Paris! Absolutely love it.'),
+(14, 4, 'Sophie Leclerc', 5, 'Best French Food', 'The French onion soup is heavenly. The cheese on top is perfectly melted. Highly recommend!'),
+(15, 4, 'Pierre Rousseau', 4, 'Good French Cuisine', 'Quality ingredients and authentic preparation. The creme brulee was excellent.'),
+(16, 4, 'Marie Dupont', 5, 'Wonderful Experience', 'Everything was delicious. The presentation is elegant and the taste is sophisticated.'),
+
+-- Golden Dragon reviews
+(17, 5, 'Chen Li', 5, 'Authentic Chinese', 'The kung pao chicken was exactly like what I eat back in China. Flavors are spot on!'),
+(18, 5, 'Li Wei', 4, 'Good taste, good price', 'The fried rice was fluffy and well-prepared. Good value for money.'),
+(19, 5, 'Zhang Ming', 5, 'Best Chinese food here', 'Spring rolls are crispy and delicious. All dishes are prepared with care.'),
+(20, 5, 'Wong Mei', 4, 'Decent Chinese', 'Good flavors and reasonable prices. Would come back again for more!');

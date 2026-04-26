@@ -1,64 +1,88 @@
 # Food Delivery System
 
-Full-stack food delivery dashboard with:
+Final full-stack food delivery app with a clear role-based flow:
 
-- React + Vite frontend
-- Express + MySQL backend
-- Admin login for protected routes
+- Customer login: view restaurants, browse menu, add to cart, checkout
+- Admin login: manage restaurants, customers, orders, delivery, analytics
+- Admin order notification: customer checkout appears in admin orders with restaurant and menu item details
 
-## Local Development
+## Project Structure
 
-1. Install root dependencies:
-
-```bash
-npm install
+```text
+food-delivery/
+	backend/
+		middleware/
+		routes/
+		server.js
+		db.js
+		database.sql
+		.env.example
+	resimages/
+	src/
+		App.jsx
+		main.jsx
+		index.css
+	package.json
+	vite.config.js
+	README.md
 ```
 
-2. Install backend dependencies:
+## Run Locally (Windows CMD)
 
-```bash
+### 1. Open CMD in project root
+
+```cmd
+cd C:\Users\Rushikesh\Desktop\food delivery system\food-delivery
+```
+
+### 2. Install dependencies
+
+```cmd
+npm install
 cd backend
 npm install
 cd ..
 ```
 
-3. Create local environment file:
+### 3. Configure backend env file
 
-```bash
-copy backend/.env.example backend/.env
+```cmd
+copy backend\.env.example backend\.env
 ```
 
-4. Run backend:
-
-```bash
-cd backend
-npm start
-```
-
-5. Run frontend in another terminal:
-
-```bash
-npm run dev
-```
-
-## Deployment on Vercel via GitHub
-
-This repo is configured for full deployment on Vercel:
-
-- frontend is built from Vite
-- backend runs as serverless function through `api/[...all].cjs`
-
-### Required Vercel Environment Variables
+Then edit `backend/.env` with your values. At minimum verify:
 
 ```text
-DB_HOST=
-DB_USER=
-DB_PASSWORD=
-DB_NAME=
-ADMIN_USERNAME=
-ADMIN_PASSWORD=
-ADMIN_AUTH_SECRET=
-FRONTEND_URL=https://<your-vercel-domain>
+PORT=5000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=food_delivery
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=change-me
+ADMIN_AUTH_SECRET=replace-with-a-long-random-secret
 ```
 
-Do not commit `.env` files. Use only `.env.example` in Git.
+### 4. Create and seed database
+
+```cmd
+mysql -u root -p < backend\database.sql
+```
+
+### 5. Start app (frontend + backend together)
+
+```cmd
+npm run dev:all
+```
+
+### 6. Open app
+
+- Frontend: http://localhost:5174
+- Backend API: http://localhost:5000
+
+## Default Admin Login
+
+- Username: `admin`
+- Password: `change-me`
+
+Change both in `backend/.env` before production use.
